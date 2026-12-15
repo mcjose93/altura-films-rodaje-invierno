@@ -151,6 +151,24 @@ Las crea `demo:productora` y la decisión la toma `demo:revisora`.
 - El calendario visual coincide día por día con la validación de fechas.
 - Sin datos, los indicadores no muestran 0. Registros, eventos y CSV concilian.
 
+## Qué está simulado
+
+- **Envío de la consulta:** no sale ningún email ni mensaje. El texto «Te escribimos a…» del resumen es de demo. La consulta solo se guarda en este navegador.
+- **Cobro, WhatsApp, mapas e IA:** no existen ni están conectados. El precio es una estimación.
+- **Perfiles del panel:** «Productora» y «Revisora» son actores de prueba locales. No son cuentas ni permisos reales.
+- **Fallo de guardado:** el interruptor «Simular fallo de guardado» del panel hace que `setItem` falle a propósito, para probar que el estado y el borrador se conservan.
+- **Datos:** todos son sintéticos (dominio `ejemplo.test`) y viven solo en este navegador.
+
+## Cómo reiniciar los datos de ejemplo
+
+Los datos están en `localStorage`, en la clave `altura-films:estado`. Para volver a la semilla original (C-001 y C-002, 6 comandos y 2 propuestas):
+
+1. Abrí las herramientas del navegador (F12) y andá a **Application → Local Storage** (en Safari, **Almacenamiento**).
+2. Borrá la clave `altura-films:estado`. También sirve ejecutar en la consola: `localStorage.removeItem('altura-films:estado')`.
+3. Recargá la página: la app vuelve a cargar los datos de ejemplo y la próxima consulta recibe otra vez el código C-003.
+
+Si la copia guardada estuviera dañada, el panel ofrece «Descartar copia dañada», que carga la semilla con confirmación.
+
 ## Prueba manual sugerida
 
 1. Tocá «Quiero mi pack» en Pack alojamiento, marcá dron y elegí un martes de abril. Revisá y confirmá: código C-003, $ 1.280.000.
