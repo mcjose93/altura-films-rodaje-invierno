@@ -34,18 +34,25 @@ export function Cordillera({ className = '', relleno = '#FFFFFF' }) {
   );
 }
 
-const ESTRELLAS = [[90, 40], [210, 92], [330, 34], [460, 72], [560, 26], [700, 62], [820, 30], [1010, 52], [1120, 98], [150, 150], [640, 122], [1080, 28], [400, 140], [760, 100]];
+// [izquierda %, arriba %, tamaño px, opacidad]: todas en la parte alta de la portada, lejos de las montañas.
+const ESTRELLAS = [[52, 9, 2, 0.8], [61, 18, 1.5, 0.6], [68, 7, 2, 0.9], [74, 24, 1.5, 0.55], [81, 12, 2, 0.8], [88, 30, 1.5, 0.6], [93, 8, 2, 0.85], [57, 31, 1.5, 0.5], [97, 22, 1.5, 0.6], [46, 5, 1.5, 0.6], [78, 38, 1.5, 0.5], [64, 40, 2, 0.6]];
 
-// Escena de la portada: cielo con estrellas, luna y tres capas de montañas. La última es blanca y empalma con la sección siguiente.
-export function Escena({ className = '' }) {
+// Cielo de la portada: estrellas y luna colocadas en porcentajes, para que no se recorten ni se deformen con el ancho.
+export function Cielo() {
   return (
-    <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" className={className} aria-hidden="true">
-      {ESTRELLAS.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 1.9 : 1.2} fill="#FFFFFF" fillOpacity={0.45 + (i % 4) * 0.12} />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {ESTRELLAS.map(([x, y, t, o], i) => (
+        <span key={i} className="absolute rounded-full bg-nieve" style={{ left: `${x}%`, top: `${y}%`, width: t, height: t, opacity: o }} />
       ))}
-      <circle cx="930" cy="150" r="58" fill="#E9EFF3" fillOpacity="0.07" />
-      <circle cx="930" cy="150" r="36" fill="#E9EFF3" fillOpacity="0.12" />
-      <circle cx="930" cy="150" r="20" fill="#E9EFF3" fillOpacity="0.92" />
+      <span className="absolute top-[26%] right-[14%] hidden h-10 w-10 rounded-full bg-niebla shadow-[0_0_0_16px_rgba(233,239,243,0.12),0_0_0_38px_rgba(233,239,243,0.07)] sm:block" />
+    </div>
+  );
+}
+
+// Montañas de la portada en tres capas. Se estiran a lo ancho; el alto queda fijo. La última es blanca y empalma con la sección siguiente.
+export function Montanas({ className = '' }) {
+  return (
+    <svg viewBox="0 0 1200 420" preserveAspectRatio="none" className={className} aria-hidden="true">
       <path d="M0 420 L0 250 L120 190 L220 240 L340 150 L450 230 L560 170 L690 250 L800 180 L920 240 L1030 190 L1120 230 L1200 200 L1200 420 Z" fill="#E9EFF3" fillOpacity="0.12" />
       <path d="M0 420 L0 300 L100 250 L200 292 L330 210 L430 280 L540 236 L660 306 L780 232 L890 290 L1000 244 L1110 296 L1200 262 L1200 420 Z" fill="#E9EFF3" fillOpacity="0.26" />
       <path d="M0 420 L0 350 L140 306 L260 346 L400 286 L520 340 L650 300 L780 348 L910 304 L1040 344 L1200 312 L1200 420 Z" fill="#FFFFFF" />

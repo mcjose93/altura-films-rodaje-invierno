@@ -1,7 +1,7 @@
 import { PACKS, CALENDARIO, FOTOS_ADICIONALES } from '../dominio/catalogo.js';
 import { formatoPesos, nombreMes } from '../dominio/formato.js';
 import { mesesDeVentana } from '../dominio/reglas.js';
-import { Contenedor, Antetitulo, Cordillera, Escena, Icono } from './ui.jsx';
+import { Contenedor, Antetitulo, Cordillera, Cielo, Montanas, Icono } from './ui.jsx';
 
 export function Cabecera({ ir }) {
   return (
@@ -27,7 +27,8 @@ export function Cabecera({ ir }) {
 export function Portada({ ir }) {
   return (
     <section className="relative overflow-hidden bg-linear-to-b from-noche via-lago via-70% to-piedra text-nieve">
-      <Escena className="absolute inset-x-0 bottom-0 h-[300px] w-full sm:h-[440px]" />
+      <Cielo />
+      <Montanas className="absolute inset-x-0 bottom-0 h-[300px] w-full sm:h-[440px]" />
       <Contenedor className="relative z-10 pt-14 pb-48 sm:pt-20 sm:pb-72">
         <Antetitulo claro>TEMPORADA DE INVIERNO 2027</Antetitulo>
         <h1 className="max-w-2xl font-titulo text-[40px] leading-[1.02] font-medium sm:text-6xl lg:text-7xl">
