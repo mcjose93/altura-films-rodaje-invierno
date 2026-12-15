@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noche: #0F2233;
+  --color-lago: #1F4E6B;
+  --color-niebla: #E9EFF3;
+  --color-nieve: #FFFFFF;
+  --color-ambar: #E3A23B;
+  --color-ambar-oscuro: #CF8F2A;
+  --color-piedra: #5B6B78;
+  --color-error: #A8261C;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: "Oswald", "Arial Narrow", sans-serif;
+}
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { @apply bg-nieve text-noche antialiased; }
+:focus-visible { outline: 2px solid var(--color-ambar); outline-offset: 2px; }
+
+@layer components {
+  .btn-ambar { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-ambar px-5 py-3 text-[15px] font-medium text-noche transition-colors hover:bg-ambar-oscuro; }
+  .btn-borde { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-piedra bg-transparent px-5 py-3 text-[15px] text-noche transition-colors hover:bg-niebla; }
+  .campo { @apply block w-full rounded-md border border-[#C9D4DC] bg-white px-3 py-2.5 text-[15px] text-noche placeholder:text-piedra/70; }
+  .campo[aria-invalid="true"] { @apply border-error; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
