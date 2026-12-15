@@ -2,7 +2,7 @@
 
 Landing con los packs de video y foto de una productora audiovisual para la temporada de invierno 2027. Muestra los packs con precio y ventana de rodaje y junta las consultas con los datos necesarios para cotizar.
 
-- **Previsualización:** https://TU-USUARIO.github.io/altura-films-rodaje-invierno/
+- **Previsualización:** https://mcjose93.github.io/altura-films-rodaje-invierno/
 - **Panel de la productora (demo):** misma URL con `#panel`
 
 Demo de una sola sesión, con datos sintéticos guardados en este navegador. Sin cuentas, sin backend y sin servicios externos de cobro, mensajería, mapas ni IA.
